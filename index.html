@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; font-family: sans-serif; }
+  .calc { background: #060d1a; padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); border: 2px solid #f59e0b; }
+  #display { width: 100%; height: 50px; font-size: 24px; text-align: right; margin-bottom: 10px; padding: 5px 10px; box-sizing: border-box; border: 2px solid #f59e0b; border-radius: 5px; background: #0f172a; color: #fcd34d; }
+  .keys { display: grid; grid-template-columns: repeat(4, 60px); gap: 8px; }
+  button { height: 50px; font-size: 18px; font-weight: bold; border: 1px solid #1e3a8a; border-radius: 5px; cursor: pointer; background: #172554; color: #fcd34d; }
+  button:hover { background: #1e3a8a; }
+  .op { background: #f59e0b; color: #060d1a; border: none; }
+  .op:hover { background: #d97706; }
+</style>
+</head>
+<body>
+
+<div class="calc">
+  <input type="text" id="display" readonly>
+  <div class="keys">
+    <button onclick="d.value=''" class="op">C</button>
+    <button onclick="d.value+='/'" class="op">/</button>
+    <button onclick="d.value+='*'" class="op">*</button>
+    <button onclick="d.value=d.value.slice(0,-1)" class="op">⌫</button>
+    <button onclick="d.value+='7'">7</button>
+    <button onclick="d.value+='8'">8</button>
+    <button onclick="d.value+='9'">9</button>
+    <button onclick="d.value+='-'" class="op">-</button>
+    <button onclick="d.value+='4'">4</button>
+    <button onclick="d.value+='5'">5</button>
+    <button onclick="d.value+='6'">6</button>
+    <button onclick="d.value+='+'" class="op">+</button>
+    <button onclick="d.value+='1'">1</button>
+    <button onclick="d.value+='2'">2</button>
+    <button onclick="d.value+='3'">3</button>
+    <button onclick="calc()" class="op">=</button>
+    <button onclick="d.value+='0'" style="grid-column: span 3">0</button>
+    <button onclick="d.value+='.'">.</button>
+  </div>
+</div>
+
+<script>
+  const d = document.getElementById('display');
+  function calc() {
+    try { d.value = eval(d.value); } 
+    catch { d.value = 'Error'; }
+  }
+</script>
+
+</body>
+</html>
